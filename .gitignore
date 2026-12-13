@@ -1,0 +1,20 @@
+node_modules/
+artifacts/
+cache/
+dist/
+types/
+ignition/deployments/
+.env
+.env.*
+
+# 보고서·개발 중 자료
+report/
+*.hwp
+*.hwpx
+*.pdf
+*.drawio
+*.gif
+WeeklyYacht_*.png
+avatar-preview.html
+HANDOFF.md
+edge-profile/

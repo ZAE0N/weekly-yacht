@@ -1,0 +1,38 @@
+{
+  "name": "weekly-yacht",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/patch-hardhat-zod.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "hardhat test",
+    "chain": "hardhat node --network localNode --hostname 127.0.0.1",
+    "deploy:local": "hardhat build && node scripts/vrf-local.mjs"
+  },
+  "dependencies": {
+    "ethers": "6.17.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "4.0.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "hardhat": "3.25.0",
+    "typescript": "~5.9.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "glob": "15.0.3",
+    "minimatch": "11.0.12",
+    "zod": "4.6.7",
+    "ethers": {
+      "ws": "8.23.2"
+    }
+  }
+}

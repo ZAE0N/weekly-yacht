@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#20182f" />
+    <title>야추채인 · 주간 대회 개설</title>
+    <style>
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; min-height: 100svh; padding: clamp(14px, 4vw, 48px); display: grid; place-items: center; color: #221833; background: radial-gradient(ellipse at 25% 0, #faf4f5, #eae5f1 68%); font: 16px/1.6 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; }
+      main { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); width: min(100%, 940px); overflow: hidden; border: 1px solid #ddd0e3; border-radius: 23px; background: #fdfaf6; box-shadow: 0 20px 64px #21122d21; }
+      .art { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 435px; padding: 38px; overflow: hidden; color: #fbf4eb; background: radial-gradient(ellipse at 52% 52%, #795489 0%, #472752 46%, #20182f 89%); }
+      .art::before { content: ""; position: absolute; z-index: -1; width: 77%; aspect-ratio: 1; border: 1px solid #cdb5e34d; border-radius: 50%; box-shadow: 0 0 0 18px #cdb5e30a, inset 0 0 45px #d0a2e717; }
+      .brand { position: absolute; top: 22px; left: 24px; margin: 0; font-size: .9rem; font-weight: 800; }
+      .art img { display: block; width: min(100%, 375px); height: auto; filter: drop-shadow(0 22px 25px #140d2580); }
+      .panel { align-self: center; min-width: 0; padding: clamp(21px, 4vw, 48px); }
+      .network { display: flex; align-items: center; gap: 7px; color: #61476e; font-size: .8rem; font-weight: 800; }
+      .network::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #77992e; box-shadow: 0 0 0 3px #77992e26; }
+      h1 { margin: 8px 0; font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.18; letter-spacing: -.055em; }
+      p { margin: 0; }
+      #intro { color: #645771; font-size: .92rem; }
+      dl { margin: 21px 0 16px; padding: 0 12px; border: 1px solid #e7ddea; border-radius: 10px; background: #f8f2f8; }
+      dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; font-size: .87rem; }
+      dl div + div { border-top: 1px solid #e7ddea; }
+      dt { color: #645771; }
+      dd { margin: 0; text-align: right; font-weight: 800; }
+      .actions { display: grid; gap: 7px; }
+      .action { width: 100%; border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; color: #fff; background: #4d315d; font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
+      .action:hover:enabled { background: #5e3e70; }
+      #check { border-color: #d9c6df; background: #f2e9f4; color: #4d315d; }
+      #check:hover:enabled { background: #eaddf0; }
+      .action:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #9973be; outline-offset: 3px; }
+      .action:disabled { opacity: .66; cursor: default; }
+      #status { display: block; min-height: 24px; margin-top: 9px; color: #594a64; font-size: .82rem; overflow-wrap: break-word; }
+      #status[data-error] { color: #8b314d; }
+      details { margin-top: 10px; color: #665672; font-size: .79rem; }
+      details a { display: inline-block; margin-right: 10px; color: #603d76; }
+      details p { margin: 8px 0 4px; }
+      code { overflow-wrap: anywhere; }
+      summary { width: fit-content; cursor: pointer; }
+      @media (max-width: 720px) {
+        main { max-width: 450px; grid-template-columns: minmax(0, 1fr); }
+        .art { min-height: 0; padding: 0 20px; }
+        .art::before { width: min(59%, 220px); }
+        .art img { width: min(68%, 224px); }
+        .brand { top: 13px; left: 18px; }
+        dl { margin-top: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="art">
+        <p class="brand">야추채인</p>
+        <img src="/yacht-dice.png" alt="아이보리색 야추 주사위 두 개" width="1280" height="1280" />
+      </div>
+      <section class="panel" aria-labelledby="title">
+        <p class="network">Sepolia 테스트넷</p>
+        <h1 id="title">주간 대회 개설</h1>
+        <p id="intro">참가 지갑과 난수 구독을 확인한 뒤 MetaMask에서 배포를 승인하세요.</p>
+        <dl>
+          <div><dt>대회 주기</dt><dd id="duration">설정 대기</dd></div>
+          <div><dt>새 판 시작</dt><dd id="cutoff">설정 대기</dd></div>
+        </dl>
+        <div class="actions">
+          <button class="action" id="check" type="button" disabled>배포 준비 확인</button>
+          <button class="action" id="deploy" type="button" disabled>MetaMask로 배포</button>
+        </div>
+        <output id="status" role="status" aria-live="polite"></output>
+        <details id="details" hidden>
+          <summary>배포 정보 보기</summary>
+          <p id="result" hidden>컨트랙트 주소 <code id="address"></code></p>
+          <a id="transaction" target="_blank" rel="noreferrer" hidden>거래 보기 ↗</a>
+          <a id="explorer" target="_blank" rel="noreferrer" hidden>컨트랙트 보기 ↗</a>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/deploy.ts"></script>
+  </body>
+</html>
